@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond Pink — Breast Cancer Action</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:      #C0435A;
+    --rose-deep: #8B1F35;
+    --blush:     #F2C4CE;
+    --cream:     #FDF6F0;
+    --charcoal:  #1C1C1E;
+    --warm-gray: #6B6560;
+    --white:     #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(253,246,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(192,67,90,0.12);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--rose-deep); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--rose); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--charcoal);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    background: var(--rose); color: var(--white);
+    border: none; padding: 0.6rem 1.4rem;
+    border-radius: 2rem; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s; text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-cta:hover { background: var(--rose-deep); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vw 4vw 6vw 7vw;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1.4rem;
+  }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 6rem);
+    font-weight: 300; line-height: 1.08;
+    color: var(--rose-deep);
+    margin-bottom: 1.6rem;
+  }
+  .hero-headline em {
+    font-style: italic; font-weight: 400;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--warm-gray); max-width: 44ch;
+    margin-bottom: 2.8rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rose); color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,67,90,0.28); }
+  .btn-ghost {
+    border: 1.5px solid var(--rose); color: var(--rose);
+    padding: 0.9rem 2.2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; transition: all 0.25s;
+  }
+  .btn-ghost:hover { background: var(--rose); color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    background: linear-gradient(135deg, #C0435A 0%, #8B1F35 60%, #5C0F20 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='60'/%3E%3Ccircle cx='200' cy='200' r='120' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='40'/%3E%3Ccircle cx='200' cy='200' r='60' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='20'/%3E%3C/svg%3E") center/cover;
+  }
+  .ribbon-symbol {
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .ribbon-svg { width: 220px; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.3)); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  .hero-stat-band {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex;
+    background: rgba(0,0,0,0.25); backdrop-filter: blur(8px);
+    padding: 1.4rem 2rem; gap: 0;
+  }
+  .hstat {
+    flex: 1; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .hstat:last-child { border-right: none; }
+  .hstat-num {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--white);
+    line-height: 1;
+  }
+  .hstat-label {
+    display: block;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blush);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SCROLLING RIBBON ── */
+  .ribbon-track {
+    overflow: hidden; background: var(--rose); padding: 0.9rem 0;
+  }
+  .ribbon-inner {
+    display: flex; gap: 3rem; width: max-content;
+    animation: scroll-left 28s linear infinite;
+  }
+  @keyframes scroll-left { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .ribbon-item {
+    white-space: nowrap;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--white);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .ribbon-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blush); flex-shrink: 0; }
+
+  /* ── STATS SECTION ── */
+  .stats-section {
+    padding: 7rem 7vw;
+    background: var(--white);
+  }
+  .section-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300; line-height: 1.18;
+    color: var(--rose-deep); max-width: 34ch;
+    margin-bottom: 4rem;
+  }
+  .section-title strong { font-weight: 600; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .stat-card {
+    background: var(--cream); padding: 2.8rem 2rem;
+    transition: transform 0.25s;
+  }
+  .stat-card:hover { transform: translateY(-6px); background: var(--blush); }
+  .stat-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 600;
+    color: var(--rose); line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+  .stat-card-label {
+    font-size: 0.88rem; font-weight: 500; color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  /* ── AWARENESS SECTION ── */
+  .awareness-section {
+    padding: 7rem 7vw;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .awareness-visual {
+    position: relative;
+  }
+  .awareness-card-stack { position: relative; height: 480px; }
+  .aw-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+  .aw-card-1 { top: 0; left: 0; right: 5rem; }
+  .aw-card-2 { top: 9rem; left: 4rem; right: 0; background: var(--rose); color: var(--white); }
+  .aw-card-3 { top: 18rem; left: 0; right: 7rem; }
+  .aw-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .aw-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .aw-card-2 .aw-card-title { color: var(--white); }
+  .aw-card-body { font-size: 0.88rem; line-height: 1.6; color: var(--warm-gray); }
+  .aw-card-2 .aw-card-body { color: rgba(255,255,255,0.8); }
+
+  .awareness-content {}
+  .awareness-content .section-title { margin-bottom: 1.6rem; }
+  .awareness-body {
+    font-size: 1rem; line-height: 1.8; color: var(--warm-gray);
+    font-weight: 300; margin-bottom: 2rem;
+  }
+  .checklist { list-style: none; margin-bottom: 2.5rem; }
+  .checklist li {
+    padding: 0.7rem 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    font-size: 0.92rem; line-height: 1.5; color: var(--charcoal);
+  }
+  .check-icon { color: var(--rose); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ── STORIES SECTION ── */
+  .stories-section {
+    padding: 7rem 7vw;
+    background: var(--rose-deep);
+  }
+  .stories-section .section-eyebrow { color: var(--blush); }
+  .stories-section .section-title { color: var(--white); max-width: 28ch; }
+
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .story-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 1rem; padding: 2.2rem;
+    backdrop-filter: blur(6px);
+    transition: background 0.25s;
+  }
+  .story-card:hover { background: rgba(255,255,255,0.14); }
+  .story-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem; font-weight: 300; font-style: italic;
+    color: var(--white); line-height: 1.65; margin-bottom: 1.8rem;
+  }
+  .story-quote::before { content: '\201C'; font-size: 2.5rem; color: var(--blush); line-height: 0; vertical-align: -0.6em; margin-right: 0.2rem; }
+  .story-person { display: flex; align-items: center; gap: 1rem; }
+  .story-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .av-1 { background: #E8A0AE; }
+  .av-2 { background: #A0C4E8; }
+  .av-3 { background: #A0E8C4; }
+  .story-name { font-weight: 600; color: var(--white); font-size: 0.92rem; }
+  .story-detail { font-size: 0.78rem; color: var(--blush); margin-top: 0.15rem; }
+
+  /* ── HOW TO HELP ── */
+  .help-section { padding: 7rem 7vw; background: var(--white); }
+  .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1rem; }
+  .help-card {
+    border: 1.5px solid rgba(192,67,90,0.15); border-radius: 1rem;
+    padding: 2.5rem 2rem; text-align: center;
+    transition: all 0.25s;
+  }
+  .help-card:hover { border-color: var(--rose); box-shadow: 0 8px 32px rgba(192,67,90,0.12); transform: translateY(-4px); }
+  .help-icon { font-size: 2.6rem; margin-bottom: 1.2rem; display: block; }
+  .help-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--rose-deep);
+    margin-bottom: 0.8rem;
+  }
+  .help-body { font-size: 0.9rem; line-height: 1.7; color: var(--warm-gray); margin-bottom: 1.6rem; }
+  .help-link {
+    font-size: 0.85rem; font-weight: 600; color: var(--rose);
+    text-decoration: none; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .help-link::after { content: '→'; transition: transform 0.2s; }
+  .help-link:hover::after { transform: translateX(4px); }
+
+  /* ── DONATE BANNER ── */
+  .donate-banner {
+    background: linear-gradient(120deg, #C0435A 0%, #8B1F35 100%);
+    padding: 6rem 7vw;
+    display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+  }
+  .donate-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300; color: var(--white); line-height: 1.15;
+  }
+  .donate-headline em { font-style: italic; }
+  .donate-sub { font-size: 1rem; color: rgba(255,255,255,0.72); margin-top: 0.8rem; font-weight: 300; }
+  .donate-action { flex-shrink: 0; text-align: center; }
+  .donate-amounts { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; flex-wrap: wrap; justify-content: center; }
+  .amount-pill {
+    background: rgba(255,255,255,0.15); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.5rem 1.1rem; border-radius: 2rem;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .amount-pill:hover, .amount-pill.active { background: var(--white); color: var(--rose); border-color: var(--white); }
+  .btn-donate {
+    background: var(--white); color: var(--rose);
+    padding: 1rem 3rem; border-radius: 3rem;
+    font-size: 1rem; font-weight: 700; border: none;
+    cursor: pointer; transition: all 0.25s;
+    letter-spacing: 0.02em; width: 100%;
+  }
+  .btn-donate:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.55);
+    padding: 3.5rem 7vw;
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--white); font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .footer-tagline { font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,0.55); text-decoration: none; }
+  .footer-links a:hover { color: var(--blush); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 360px; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .awareness-section { grid-template-columns: 1fr; }
+    .awareness-card-stack { height: 320px; }
+    .aw-card-1 { right: 2rem; }
+    .aw-card-2 { top: 7rem; left: 2rem; right: 0; }
+    .aw-card-3 { top: 14rem; right: 2rem; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .help-grid { grid-template-columns: 1fr; }
+    .donate-banner { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .footer-links { margin-top: 1rem; }
+    .nav-links { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon-svg { animation: none; }
+    .ribbon-inner { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Beyond<span>Pink</span></div>
+  <ul class="nav-links">
+    <li><a href="#awareness">Awareness</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#help">Get Involved</a></li>
+  </ul>
+  <a href="#donate" class="nav-cta">Donate Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Breast Cancer Awareness &amp; Action</p>
+    <h1 class="hero-headline">
+      Every woman<br>deserves to<br><em>fight and win.</em>
+    </h1>
+    <p class="hero-sub">
+      Breast cancer touches one in eight women. Early detection saves lives — but awareness, access, and action must reach every corner of the world. We're here to change that.
+    </p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Donate Today</a>
+      <a href="#awareness" class="btn-ghost">Learn the Signs</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="ribbon-symbol">
+      <svg class="ribbon-svg" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 20 C60 20, 30 50, 30 90 C30 130, 60 150, 100 190 L100 240" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="36" stroke-linecap="round"/>
+        <path d="M100 20 C140 20, 170 50, 170 90 C170 130, 140 150, 100 190 L100 240" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="36" stroke-linecap="round"/>
+        <path d="M100 20 C60 20, 30 50, 30 90 C30 130, 60 150, 100 190 L100 240" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M100 20 C140 20, 170 50, 170 90 C170 130, 140 150, 100 190 L100 240" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="100" cy="22" r="10" fill="rgba(255,255,255,0.95)"/>
+      </svg>
+    </div>
+
+    <div class="hero-stat-band">
+      <div class="hstat">
+        <span class="hstat-num">1 in 8</span>
+        <span class="hstat-label">Women Affected</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">2.3M</span>
+        <span class="hstat-label">New Cases / Year</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">99%</span>
+        <span class="hstat-label">5-yr Survival if Early</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLLING RIBBON -->
+<div class="ribbon-track" aria-hidden="true">
+  <div class="ribbon-inner">
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Early detection saves lives</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> 1 in 8 women will be diagnosed</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Monthly self-exams matter</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Know your family history</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> 3.8 million survivors in the US</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Research is making a difference</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Access to care changes outcomes</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Early detection saves lives</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> 1 in 8 women will be diagnosed</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Monthly self-exams matter</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Know your family history</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> 3.8 million survivors in the US</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Research is making a difference</span>
+    <span class="ribbon-item"><span class="ribbon-dot"></span> Access to care changes outcomes</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section reveal" id="awareness">
+  <span class="section-eyebrow">The Reality</span>
+  <h2 class="section-title">Numbers that demand <strong>our attention</strong></h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card-num">287K</div>
+      <div class="stat-card-label">New invasive breast cancer cases diagnosed in the US each year</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num">43K</div>
+      <div class="stat-card-label">Women lose their lives to breast cancer annually in the US alone</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num">3.8M</div>
+      <div class="stat-card-label">Breast cancer survivors are alive in the United States today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-num">99%</div>
+      <div class="stat-card-label">5-year survival rate when breast cancer is caught at the localized stage</div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARENESS -->
+<section class="awareness-section reveal">
+  <div class="awareness-visual">
+    <div class="awareness-card-stack">
+      <div class="aw-card aw-card-1">
+        <div class="aw-card-icon">🔍</div>
+        <div class="aw-card-title">Know the Signs</div>
+        <div class="aw-card-body">A lump, thickening, swelling, skin dimpling, nipple inversion, or unusual discharge — report any change to your doctor immediately.</div>
+      </div>
+      <div class="aw-card aw-card-2">
+        <div class="aw-card-icon">📅</div>
+        <div class="aw-card-title">Schedule Your Mammogram</div>
+        <div class="aw-card-body">Women 40+ should get annual mammograms. Talk to your doctor about the right timing for your personal risk level.</div>
+      </div>
+      <div class="aw-card aw-card-3">
+        <div class="aw-card-icon">💪</div>
+        <div class="aw-card-title">Reduce Your Risk</div>
+        <div class="aw-card-body">Staying active, limiting alcohol, and maintaining a healthy weight can all lower your breast cancer risk meaningfully.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="awareness-content">
+    <span class="section-eyebrow">Early Detection</span>
+    <h2 class="section-title">Caught early, breast cancer is <strong>highly treatable</strong></h2>
+    <p class="awareness-body">
+      Most breast cancers found through screening can be treated successfully. Regular self-exams, clinical breast exams, and mammograms are your first and most powerful line of defense.
+    </p>
+    <ul class="checklist">
+      <li><span class="check-icon">✓</span> Perform a breast self-exam monthly, 3–5 days after your period ends</li>
+      <li><span class="check-icon">✓</span> Get a clinical breast exam every 1–3 years in your 20s and 30s</li>
+      <li><span class="check-icon">✓</span> Begin annual mammograms at age 40 (or earlier if high-risk)</li>
+      <li><span class="check-icon">✓</span> Know your family history and share it with your doctor</li>
+      <li><span class="check-icon">✓</span> Report any changes to your breasts without delay</li>
+    </ul>
+    <a href="#help" class="btn-primary">Find Screening Near You</a>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories-section reveal" id="stories">
+  <span class="section-eyebrow">Survivor Voices</span>
+  <h2 class="section-title" style="margin-bottom:3.5rem;">Her words. Her strength.</h2>
+  <div class="stories-grid">
+    <div class="story-card">
+      <p class="story-quote">My mammogram caught it at Stage I. I was 42. Because of that one appointment, I'm here watching my daughter graduate college.</p>
+      <div class="story-person">
+        <div class="story-avatar av-1">🌸</div>
+        <div>
+          <div class="story-name">Maria T.</div>
+          <div class="story-detail">Survivor · 6 years cancer-free</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card">
+      <p class="story-quote">I almost skipped my self-exam that month. I felt something. It changed everything — in the best way. Early detection is not a cliché. It's everything.</p>
+      <div class="story-person">
+        <div class="story-avatar av-2">💜</div>
+        <div>
+          <div class="story-name">Sandra K.</div>
+          <div class="story-detail">Survivor · 3 years cancer-free</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-card">
+      <p class="story-quote">I lost my mother to breast cancer before screenings were routine. Fighting for access and awareness is the most important thing I'll ever do.</p>
+      <div class="story-person">
+        <div class="story-avatar av-3">🎗️</div>
+        <div>
+          <div class="story-name">Dr. Priya R.</div>
+          <div class="story-detail">Oncologist &amp; Advocate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO HELP -->
+<section class="help-section reveal" id="help">
+  <span class="section-eyebrow">Get Involved</span>
+  <h2 class="section-title" style="margin-bottom:3rem;">Three ways to make a <strong>real difference</strong></h2>
+  <div class="help-grid">
+    <div class="help-card">
+      <span class="help-icon">🎗️</span>
+      <div class="help-title">Spread Awareness</div>
+      <p class="help-body">Share early detection tips with the women in your life. Host a screening drive in your community. Talk openly — stigma costs lives.</p>
+      <a href="#" class="help-link">Get the toolkit</a>
+    </div>
+    <div class="help-card">
+      <span class="help-icon">🏃‍♀️</span>
+      <div class="help-title">Join an Event</div>
+      <p class="help-body">Walk, run, cycle, or volunteer at fundraising events near you. Every mile raised funds research, screening, and patient support services.</p>
+      <a href="#" class="help-link">Find events near you</a>
+    </div>
+    <div class="help-card">
+      <span class="help-icon">💛</span>
+      <div class="help-title">Support a Patient</div>
+      <p class="help-body">Treatment is an exhausting journey. Offer meals, rides to appointments, childcare, or simply your time to someone in treatment right now.</p>
+      <a href="#" class="help-link">Volunteer your time</a>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE BANNER -->
+<section class="donate-banner reveal" id="donate">
+  <div>
+    <h2 class="donate-headline">Your gift funds <em>the research<br>that changes everything.</em></h2>
+    <p class="donate-sub">100% of donations go directly to breast cancer research, early detection programs, and patient support.</p>
+  </div>
+  <div class="donate-action">
+    <div class="donate-amounts">
+      <button class="amount-pill" onclick="selectAmount(this)">$25</button>
+      <button class="amount-pill active" onclick="selectAmount(this)">$50</button>
+      <button class="amount-pill" onclick="selectAmount(this)">$100</button>
+      <button class="amount-pill" onclick="selectAmount(this)">$250</button>
+    </div>
+    <button class="btn-donate">Donate $50 Now</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">BeyondPink</div>
+    <div class="footer-tagline">Funding research. Supporting survivors. Saving lives.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+    <a href="#">Research Partners</a>
+    <a href="#">Annual Report</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Donate amount selector
+  function selectAmount(el) {
+    document.querySelectorAll('.amount-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelector('.btn-donate').textContent = `Donate ${el.textContent} Now`;
+  }
+</script>
+</body>
+</html>
